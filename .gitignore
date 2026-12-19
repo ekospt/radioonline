@@ -13,5 +13,8 @@
 .dev.vars*
 worker-configuration.d.ts
 
+# Vercel
+.vercel
+
 !.dev.vars.example
 !.env.example

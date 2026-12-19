@@ -1,19 +1,17 @@
-import { env } from "cloudflare:workers";
-
 import type { Route } from "./+types/home";
-import { Welcome } from "../welcome/welcome";
+import { CalendarWallpaper } from "../components/CalendarWallpaper";
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "New React Router App" },
-    { name: "description", content: "Welcome to React Router!" },
+    { title: "Ambient Nature Wallpaper & Radio" },
+    {
+      name: "description",
+      content:
+        "Modern full-width nature wallpaper with live clock and location-based internet radio.",
+    },
   ];
 }
 
-export function loader() {
-  return { message: env.VALUE_FROM_CLOUDFLARE };
-}
-
-export default function Home({ loaderData }: Route.ComponentProps) {
-  return <Welcome message={loaderData.message} />;
+export default function Home() {
+  return <CalendarWallpaper />;
 }
